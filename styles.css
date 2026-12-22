@@ -118,7 +118,7 @@ h2 {
     margin-bottom: 1rem;
 }
 
-/* The home page carries two bios: the full one, and a two-line one
+/* The home page carries two bios: the full one, and a short one
    for phones, where the whole page fits on one screen. */
 .bio-mobile {
     display: none;
@@ -177,6 +177,14 @@ ul {
 .rows li:hover .row-title {
     text-decoration: underline;
     text-decoration-color: currentColor;
+}
+
+/* Touch screens have no hover, so row titles keep their underline. */
+@media (hover: none), (max-width: 768px) {
+    .row-title {
+        text-decoration: underline;
+        text-decoration-color: var(--underline);
+    }
 }
 
 .row-meta {
